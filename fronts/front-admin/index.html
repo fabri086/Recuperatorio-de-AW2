@@ -32,7 +32,31 @@
     </head>
     <body>
         <h1>
-            Administración
+            Items
         </h1>
+        <div id="contenedor">
+            
+        </div>
+        <script>
+            async function traerdatos(){
+                const resultado = await fetch('/api/v1/registros')
+                const registros = await resultado.json()
+                console.log(registros);
+                const contenedor = document.getElementById("contenedor")
+                // contenedor.innerHTML=datos
+                let contenidohtml = ""
+                registros.forEach(registro => {
+                    contenidohtml += 
+                    ` 
+                    <h3>${registro.nombre}
+                        </h3>
+                    `
+
+                })
+                contenedor.innerHTML=contenidohtml
+                ;
+            }
+            traerdatos()
+        </script>
     </body>
 </html>

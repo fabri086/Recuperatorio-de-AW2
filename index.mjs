@@ -21,6 +21,7 @@ import {
 // "const PUERTO = 3000" el puerto que tenia antes voy a modificarlo un poco
 
 const PUERTO = process.env.PUERTO || 4000
+const app = express()
 
 // Agregare un Middleware que se encargara de ejecutar antes de entrar a /admin
 /* El "Middleware" lo que hace es algo como que esta "en el medio",
@@ -28,13 +29,16 @@ ya que actua como una petición del cliente(REQUEST) y va a responder el servido
 
 //Middleware
 function comprobarToken(req, res, next) {
-    // Deberia traer el token con la cookie firmada
+    /* Lo que hace es traer el token con la cookie firmada, 
+    si no lo trae pasaria a la siguiente funcion del "jwt.verify()",
+    que va a verificar el token si es valido o no
+    */
     const token = req.signedCookies['token']
 
     jwt.verify(token, process.env.FIRMA_JWT, (error, payload) => {
-        // Deberia fijarse si el token no es valido
+        // si el token no es valido, no lo dejaria pasar
         if (error) return res.redirect('/login')
-        // Si va ser valido lo va dejar pasar
+        // Si es valido va dejarlo pasar a la siguiente
         req.usuario = payload
         next()
     })
@@ -44,11 +48,11 @@ function comprobarToken(req, res, next) {
 // Tambien voy agregar algunos "app." para las funciones de Token y Cookie
 
 app.use(express.urlencoded({ extended: true }))
-app.use(cookieStore(process.env.FIRMA_COOKIE))
+app.use(cookieParser(process.env.FIRMA_COOKIE))
 
 ////////////////////////////////////////
 app.use(express.json())
-const app = express()
+
 
 app.post('/autenticar', async (req, res) => {
     const { usuario, pass } = req.body
@@ -87,21 +91,23 @@ app.post('/autenticar', async (req, res) => {
         }
     }
     catch (error) {
-        console.log("Error en el servidor:",error)
+        console.log("Error en el servidor:", error)
         res.sendStatus(404)
     }
 
 })
 
 
+
+
 // //1° el primer GET va ser la ruta que mostrar los datos de Registros.mjs
 
-// app.get('/api/v1/registros', obtenerRegistros)//--> '/api/v1/registros' sera una ruta que se va a llamar
+app.get('/api/v1/registros', obtenerRegistros)//--> '/api/v1/registros' sera una ruta que se va a llamar
 
 // //2° el segundo GET va mostrar los id de los datos de Registros.mjs
 // app.get('/api/v1/registros/:id', obtenerRegistroPorId)
 
-// //3° el POST para crear un nuevo registro
+// //3° el POST para crear un nuevo registro //<--- podria usar este
 // app.post('/api/v1/registros', altoProducto)
 
 // //4° el PUT sirve para modificar un registro que ya existe
@@ -112,5 +118,12 @@ app.post('/autenticar', async (req, res) => {
 
 // // pero antes de ejecutar hay que importar las funciones de los 5 API
 
+////////////////////////////////////////
+
+// Admin
+app.use('/admin', comprobarToken, express.static('./fronts/front-admin'))
+
+// Login
+app.use('/login', express.static('./fronts/front-login'))
 
 app.listen(PUERTO)
