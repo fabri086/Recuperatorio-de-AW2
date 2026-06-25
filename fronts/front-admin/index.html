@@ -1,62 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta
-            name="viewport"
-            content="width=device-width, initial-scale=1.0"
-        />
-        <title>Administración</title>
-        <style>
-            body {
-                background: #f5f6fa;
-                min-height: 100vh;
-                display: flex;
-                align-items: start;
-                justify-content: center;
-                font-family: Arial, sans-serif;
-            }
-            h1 {
-                width:100%;
-                background: #fff;
-                padding: 2rem;
-                text-align: center;
-                border-radius: 10px;
-                box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-                color: #2d3436;
-                font-size: 2.2rem;
-                font-weight: 600;
-                letter-spacing: 1px;
-            }
-        </style>
-    </head>
-    <body>
-        <h1>
-            Items
-        </h1>
-        <div id="contenedor">
-            
-        </div>
-        <script>
-            async function traerdatos(){
-                const resultado = await fetch('/api/v1/registros')
-                const registros = await resultado.json()
-                console.log(registros);
-                const contenedor = document.getElementById("contenedor")
-                // contenedor.innerHTML=datos
-                let contenidohtml = ""
-                registros.forEach(registro => {
-                    contenidohtml += 
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administración</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 2rem;
+            background: #f5f6fa;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto 1.5rem;
+            background: #fff;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            color: #2d3436;
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        #contenedor {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            gap: 1rem;
+        }
+
+        .item-card {
+            background: #fff;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            text-align: left;
+        }
+
+        .item-card h2,
+        .item-card h3,
+        .item-card h4 {
+            margin: 0 0 0.5rem;
+            color: #000000;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>
+        Items
+    </h1>
+    <div id="contenedor">
+
+    </div>
+    <script>
+        async function traerdatos() {
+            const resultado = await fetch('/api/v1/registros')
+            const registros = await resultado.json()
+            console.log(registros);
+            const contenedor = document.getElementById("contenedor")
+            // contenedor.innerHTML=datos
+            let contenidohtml = ""
+
+            registros.forEach(registro => {
+                contenidohtml +=
                     ` 
-                    <h3>${registro.nombre}
-                        </h3>
+                    <article class="item-card">
+
+                     <h2>${registro.tipo} </h2>
+
+                     <h3>${registro.nombre}</h3>
+                    
+                     <h4>${registro.monto}</h4>
+                    </article>
                     `
 
-                })
-                contenedor.innerHTML=contenidohtml
-                ;
-            }
-            traerdatos()
-        </script>
-    </body>
+            })
+            contenedor.innerHTML = contenidohtml;
+        }
+        traerdatos()
+    </script>
+</body>
+
 </html>

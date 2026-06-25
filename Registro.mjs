@@ -3,34 +3,40 @@ const registros = {
     datos: [
         {
             "id": 1,
-            "nombre": "platos",
-            "monto": 45500,
+            "tipo": "manga",
+            "nombre": "Bleach remix",
+            "monto": 25200,
         },
         {
             "id": 2,
-            "nombre": "Marti",
-            "monto": 20000,
+            "tipo": "manga",
+            "nombre": "Black Clover",
+            "monto": 5410,
         },
         {
             "id": 3,
-            "nombre": "Benja",
-            "monto": 50000,
+            "tipo": "manga",
+            "nombre": "neo genesis Evangelio",
+            "monto": 6000,
         },
         {
             "id": 4,
-            "nombre": "Andress",
-            "monto": 100000,
+            "tipo": "manga",
+            "nombre": "DBZ",
+            "monto": 4200,
         },
         {
             "id": 5,
-            "nombre": "Fabri",
-            "monto": 15000,
+            "tipo": "manga",
+            "nombre": "One Punch",
+            "monto": 8900,
         },
         {
             "id": 6,
-            "nombre": "Juan",
-            "monto": 65420,
-            
+            "tipo": "manga",
+            "nombre": "Kaiju no.8",
+            "monto": 7389,
+
         }
     ]
 }

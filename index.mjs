@@ -107,17 +107,6 @@ app.get('/api/v1/registros', obtenerRegistros)//--> '/api/v1/registros' sera una
 // //2° el segundo GET va mostrar los id de los datos de Registros.mjs
 // app.get('/api/v1/registros/:id', obtenerRegistroPorId)
 
-// //3° el POST para crear un nuevo registro //<--- podria usar este
-// app.post('/api/v1/registros', altoProducto)
-
-// //4° el PUT sirve para modificar un registro que ya existe
-// app.put('/api/v1/registros/:id', modificarRegistro)
-
-// //5° el DELETE para eliminar un registro
-// app.delete('/api/v1/registros/:id', eliminarRegistro)
-
-// // pero antes de ejecutar hay que importar las funciones de los 5 API
-
 ////////////////////////////////////////
 
 // Admin
