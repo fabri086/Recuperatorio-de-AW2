@@ -109,6 +109,9 @@ app.get('/api/v1/registros', obtenerRegistros)//--> '/api/v1/registros' sera una
 
 ////////////////////////////////////////
 
+// Archivos estáticos de imágenes
+app.use('/imagen', express.static('./imagen'))
+
 // Admin
 app.use('/admin', comprobarToken, express.static('./fronts/front-admin'))
 

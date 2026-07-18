@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ITEMS-ADMIN</title>
+    <title>MANGA-WEB</title>
     <style>
         body {
             margin: 0;
@@ -38,10 +38,14 @@
 
         .item-card {
             background: #fff;
-            padding: 1rem 1.5rem;
+            padding: 3.3rem 1.5rem;
             border-radius: 10px;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
             text-align: left;
+            
+            display: block;
+            position: relative;
+            padding-right: 160px;
         }
 
         .item-card h2,
@@ -50,12 +54,21 @@
             margin: 0 0 0.5rem;
             color: #000000;
         }
+
+        .item-card img {
+            max-width: 120px;
+            height: auto;
+            border-radius: 8px;
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+        }
     </style>
 </head>
 
 <body>
     <h1>
-        Items
+        Libros
     </h1>
     <div id="contenedor">
 
@@ -74,11 +87,10 @@
                     ` 
                     <article class="item-card">
 
-                     <h2>${registro.tipo} </h2>
-
-                     <h3>${registro.nombre}</h3>
-                    
-                     <h4>${registro.monto}</h4>
+                     <h2>${registro.nombre}</h2>
+                     <h4>${registro.autor}</h4>
+                     <h5>${registro.monto}</h5>
+                     ${registro.imagen ? `<img src="${registro.imagen}" alt="${registro.nombre}">` : '<p>Sin imagen</p>'}
                     </article>
                     `
 

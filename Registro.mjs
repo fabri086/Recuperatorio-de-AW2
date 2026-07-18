@@ -3,40 +3,115 @@ const registros = {
     datos: [
         {
             "id": 1,
-            "tipo": "manga",
-            "nombre": "Bleach remix",
-            "monto": 25200,
+            "nombre": "Bleach Remix 01",
+            "autor": "Autor:Tite Kubo",
+            "monto": "$25200",
+            "imagen": "/imagen/Bleach%20remix%2001.jpg"
         },
         {
             "id": 2,
-            "tipo": "manga",
             "nombre": "Black Clover",
-            "monto": 5410,
+            "autor": "Autor: Yuki Tabata",
+            "monto": "$5410",
+            "imagen": "/imagen/Black%20Clover.jpg"
         },
         {
             "id": 3,
-            "tipo": "manga",
-            "nombre": "neo genesis Evangelio",
-            "monto": 6000,
+            "nombre": "Neo Genesis Evangelio 11",
+            "autor": "Autor: Yoshiyuki Sadamoto",
+            "monto": "$6000",
+            "imagen": "/imagen/Neo%20Genesis%20Evangelio%2011.jpg"
         },
         {
             "id": 4,
-            "tipo": "manga",
-            "nombre": "DBZ",
-            "monto": 4200,
+            "nombre": "Dragon Ball Super 19",
+            "autor": "Autor: Akira Toriyama",
+            "monto": "$4200",
+            "imagen": "/imagen/Dragon%20ball%20super%2019.jpg"
         },
         {
             "id": 5,
-            "tipo": "manga",
             "nombre": "One Punch",
-            "monto": 8900,
+            "autor": "Autor: Yusuke Murata",
+            "monto": "$8900",
+            "imagen": "/imagen/One%20Punch.jpg"
         },
         {
             "id": 6,
-            "tipo": "manga",
-            "nombre": "Kaiju no.8",
-            "monto": 7389,
-
+            "nombre": "Kaiju no.8 Vol. 8",
+            "autor": "Autor: Naoya Matsumoto",
+            "monto": "$7389",
+            "imagen": "/imagen/Kaiju%20no.8%208.jpg"
+        },
+        {
+            "id": 7,
+            "nombre": "Burn the Witch ",
+            "autor": "Autor: Tite Kubo",
+            "monto": "$8090",
+            "imagen": "/imagen/Burn%20the%20Witch%20I.jpg"
+        },
+        {
+            "id": 8,
+            "nombre": "Blue Exorcist",
+            "autor": "Autor: Kazue Kato",
+            "monto": "$10000",
+            "imagen": "/imagen/Blue%20Exorcist.jpg"
+        },
+        {
+            "id": 9,
+            "nombre": "Naruto",
+            "autor": "Autor: Masashi Kishimoto",
+            "monto": "$15000",
+            "imagen": "/imagen/Naruto%2011.jpg"
+        },
+        {
+            "id": 10,
+            "nombre": "Boruto",
+            "autor": "Autor: Masashi Kishimoto",
+            "monto": "$12000",
+            "imagen": "/imagen/Boruto%2020.jpg"
+        },
+        {
+            "id": 11,
+            "nombre": "Dragon Ball Saga Buu color 6",
+            "autor": "Autor: Akira Toriyama",
+            "monto": "$5000",
+            "imagen": "/imagen/Dragon%20Ball%20Saga%20Buu%20color%206.jpg"
+        },
+        {
+            "id": 12,
+            "nombre": "Jujutsu Kaisen 26",
+            "autor": "Autor: Gege Akutami",
+            "monto": "$8000",
+            "imagen": "/imagen/Jujutsu%20Kaisen%2026.jpg"
+        },
+        {
+            "id": 13,
+            "nombre": "Mato Seihei no Slave",
+            "autor": "Autor: Takahiro",
+            "monto": "$7000",
+            "imagen": "/imagen/Mato%20Seihei%20no%20Slave.jpg"
+        },
+        {
+            "id": 14,
+            "nombre": "Akame ga Kill! 14",
+            "autor": "Autor: Takahiro",
+            "monto": "$8000",
+            "imagen": "/imagen/Akame%20ga%20Kill!%2014.jpg"
+        },
+        {
+            "id": 15,
+            "nombre": "Chainsaw Man",
+            "autor": "Autor: Tatsuki Fujimoto",
+            "monto": "$9890",
+            "imagen": "/imagen/Chainsaw%20Man.jpg"
+        },
+        {
+            "id": 16,
+            "nombre": "Just listen to the song",
+            "autor": "Autor: Tatsuki Fujimoto",
+            "monto": "$7707",
+            "imagen": "/imagen/Just%20listen%20to%20the%20song.jpg"
         }
     ]
 }
