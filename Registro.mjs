@@ -61,7 +61,7 @@ const registros = {
             "id": 9,
             "nombre": "Naruto",
             "autor": "Autor: Masashi Kishimoto",
-            "monto": "$15000",
+            "monto": "$8080",
             "imagen": "/imagen/Naruto%2011.jpg"
         },
         {
@@ -75,7 +75,7 @@ const registros = {
             "id": 11,
             "nombre": "Dragon Ball Saga Buu color 6",
             "autor": "Autor: Akira Toriyama",
-            "monto": "$5000",
+            "monto": "$5100",
             "imagen": "/imagen/Dragon%20Ball%20Saga%20Buu%20color%206.jpg"
         },
         {
@@ -89,7 +89,7 @@ const registros = {
             "id": 13,
             "nombre": "Mato Seihei no Slave",
             "autor": "Autor: Takahiro",
-            "monto": "$7000",
+            "monto": "$7500",
             "imagen": "/imagen/Mato%20Seihei%20no%20Slave.jpg"
         },
         {
@@ -112,6 +112,34 @@ const registros = {
             "autor": "Autor: Tatsuki Fujimoto",
             "monto": "$7707",
             "imagen": "/imagen/Just%20listen%20to%20the%20song.jpg"
+        },
+        {
+            "id": 17,
+            "nombre":"Cowa!",
+            "autor":"Autor: Akira Toriyama",
+            "monto":"$6607",
+            "imagen":"/imagen/Cowa!.jpg"
+        },
+        {
+            "id": 18,
+            "nombre":"Karakuri Circus vol. 35",
+            "autor":"Autor: Masashi Kishimoto",
+            "monto":"$9950",
+            "imagen":"/imagen/Karakuri%20Circus%2035.jpg"
+        },
+        {
+            "id": 19,
+            "nombre":"Dr Slump vol. 10",
+            "autor":"Autor: Akira Toriyama",
+            "monto":"$19850",
+            "imagen":"/imagen/Dr%20Slump%2010.jpg"
+        },
+        {
+            "id": 20,
+            "nombre":"Eyeshield 21 vol. 4",
+            "autor":"Autor: Yusuke Murata",
+            "monto":"19200",
+            "imagen":"/imagen/Eyeshield%2021%204.jpg"
         }
     ]
 }

@@ -32,7 +32,7 @@
             width: 100%;
             max-width: 900px;
             margin: 0 auto;
-            display: grid;
+            display: none;
             gap: 1rem;
         }
 
@@ -63,6 +63,45 @@
             top: 1.5rem;
             right: 1.5rem;
         }
+
+        #buscador {
+            display: none;
+            margin: 0 auto 1rem;
+            max-width: 900px;
+        }
+
+        #buscador input {
+            width: 100%;
+            max-width: 400px;
+            padding: 0.7rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .boton-accion {
+            background: #2d6cdf;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem 1.2rem;
+            margin: 0.3rem;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.2s ease;
+        }
+
+        .boton-accion:hover {
+            background: #2157b3;
+        }
+
+        .grupo-botones {
+            max-width: 900px;
+            margin: 0 auto 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
     </style>
 </head>
 
@@ -70,34 +109,94 @@
     <h1>
         Libros
     </h1>
+
+    <div class="grupo-botones">
+        <button class="boton-accion" type="button" onclick="mostrarMangas()">Mangas</button>
+        <!--  este boton "Mangas" mostrara todo los libros con el nombre del manga, el autor, el monto y la imagen -->
+        <button class="boton-accion" type="button" onclick="mostrarBuscador()">Buscar</button>
+        <!-- el boton "Buscar" es para buscar libros por autor solo el nombre-->
+        <button class="boton-accion" type="button" onclick="window.location.href='/cerrar-sesion'">Cerrar Sesión</button>
+        <!-- el ultimo boton de "Cerrar Sesión" cerrará la sesión del front-admin, limpiando la firma de la cookie 
+         y volverá a la página de inicio -->
+    </div>
+
+    <div id="buscador">
+        <input type="text" id="inputAutor" placeholder="Buscar por autor" onkeydown="if (event.key === 'Enter') buscarPorAutor()">
+        <!-- 
+        el id= inputAutor: es para poder escribr en el input y buscar por autor
+        placeholder: sirve para mostrar un texto dentro del input como dice en las comillas "Buscar por autor"
+        onkeydown="if (event.key === 'Enter') buscarPorAutor()": cuando haga ponga un nombre del autor y haga click en buscar, ejecutar la funcion buscarPorAutor()
+        y mostrara los datos los nonmbres del mangas con el nombre del autor que escribi
+        
+        -->
+        <button type="button" onclick="buscarPorAutor()">Buscar autor</button>
+    </div>
+
     <div id="contenedor">
 
     </div>
     <script>
-        async function traerdatos() {
-            const resultado = await fetch('/api/v1/registros')
-            const registros = await resultado.json()
-            console.log(registros);
-            const contenedor = document.getElementById("contenedor")
-            // contenedor.innerHTML=datos
-            let contenidohtml = ""
+        let registrosGlobal = [];
+
+        function mostrarRegistros(registros) {
+            const contenedor = document.getElementById("contenedor");
+            let contenidohtml = "";
+
+            if (!registros || registros.length === 0) {
+                contenedor.innerHTML = "<p>No se encontraron resultados.</p>";
+                contenedor.style.display = "grid";
+                return;
+            }
 
             registros.forEach(registro => {
-                contenidohtml +=
-                    ` 
+                contenidohtml += `
                     <article class="item-card">
-
-                     <h2>${registro.nombre}</h2>
-                     <h4>${registro.autor}</h4>
-                     <h5>${registro.monto}</h5>
-                     ${registro.imagen ? `<img src="${registro.imagen}" alt="${registro.nombre}">` : '<p>Sin imagen</p>'}
+                        <h2>${registro.nombre}</h2>
+                        <h4>${registro.autor}</h4>
+                        <h5>${registro.monto}</h5>
+                        ${registro.imagen ? `<img src="${registro.imagen}" alt="${registro.nombre}">` : '<p>Sin imagen</p>'}
                     </article>
-                    `
+                `;
+            });
 
-            })
             contenedor.innerHTML = contenidohtml;
+            contenedor.style.display = "grid";
         }
-        traerdatos()
+
+        async function traerdatos() {
+            const resultado = await fetch('/api/v1/registros');
+            const registros = await resultado.json();
+            registrosGlobal = registros;
+            mostrarRegistros(registros);
+        }
+
+        function mostrarMangas() {
+            document.getElementById("buscador").style.display = "none";
+            document.getElementById("contenedor").style.display = "grid";
+            traerdatos();
+        }
+
+        function mostrarBuscador() {
+            const buscador = document.getElementById("buscador");
+            buscador.style.display = "block";
+            document.getElementById("contenedor").style.display = "none";
+            document.getElementById("inputAutor").focus();
+        }
+
+        function buscarPorAutor() {
+            const texto = document.getElementById("inputAutor").value.trim().toLowerCase();
+
+            if (!texto) {
+                document.getElementById("contenedor").style.display = "none";
+                return;
+            }
+
+            const filtrados = registrosGlobal.filter(registro =>
+                (registro.autor || "").toLowerCase().includes(texto)
+            );
+
+            mostrarRegistros(filtrados);
+        }
     </script>
 </body>
 

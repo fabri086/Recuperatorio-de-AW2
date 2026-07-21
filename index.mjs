@@ -1,12 +1,14 @@
-// Voy a armar todo donde llegue y luego lo pruebo en miercoles 24 de junio
+// Interfaz de AW2 casi listo para el final
 
-// Ahora voy agregar algunos "import" para cada funcion
+// Ahora voy agregar algunos "import" para cada funcion que es lo que va aser cada una
 
-import './iniciar.env.mjs'
-import cookieParser from 'cookie-parser'
+import './iniciar.env.mjs' /*<-- Esto sirve para que se ejecute el archivo "iniciar.env.mjs", 
+ya que el archivo va a traer las variables del .env (mejor lo explico con mis palabras)*/
+
+import cookieParser from 'cookie-parser' // Para ver la cookie firmada cuando entre en front-admin, con f12 andas en Application y me fijo en Cookies si muestra el token con su firma
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
-import pool from './conexion.bd.mjs'
+import pool from './conexion.bd.mjs' // Importa la conexion de conexion.bd.mjs para la consulta de la base de datos
 
 ////////////////////////////////////////
 import express from 'express'
@@ -18,12 +20,12 @@ import {
     eliminarRegistro
 } from './funciones.mjs'
 
-// "const PUERTO = 3000" el puerto que tenia antes voy a modificarlo un poco
+// "const PUERTO = 3000" la de llamarlo antes, ahora hice los cambios para llamar 
 
 const PUERTO = process.env.PUERTO || 4000
 const app = express()
 
-// Agregare un Middleware que se encargara de ejecutar antes de entrar a /admin
+// Agregue Middleware que se va encargar de ejecutar antes de que entre al /admin
 /* El "Middleware" lo que hace es algo como que esta "en el medio",
 ya que actua como una petición del cliente(REQUEST) y va a responder el servidor que seria el (RESPONSE) */
 
@@ -45,7 +47,7 @@ function comprobarToken(req, res, next) {
 }
 
 
-// Tambien voy agregar algunos "app." para las funciones de Token y Cookie
+// Tambien voy agregar algunas "app." para las funciones de Token y Cookie
 
 app.use(express.urlencoded({ extended: true }))
 app.use(cookieParser(process.env.FIRMA_COOKIE))
@@ -97,20 +99,29 @@ app.post('/autenticar', async (req, res) => {
 
 })
 
+// El primer app.get va ser la ruta que mostrar los datos de Registros.mjs
 
+//armando la funcion de cerrar sesion
+// Cerrar sesión: limpia la cookie firmada y redirige al login
+app.get('/cerrar-sesion', (req, res) => {
+    res.clearCookie('token', {
+        signed: true,
+        httpOnly: true,
+        secure: false,
+        sameSite: 'lax'
+    })
 
-
-// //1° el primer GET va ser la ruta que mostrar los datos de Registros.mjs
+    return res.redirect('/login')
+})
+/*algo pasaba que no andaba la funcion,
+pero encontre el problema, fue que no estaba llamando la funcion al boton cerrar sesion que esta en index.html*/
 
 app.get('/api/v1/registros', obtenerRegistros)//--> '/api/v1/registros' sera una ruta que se va a llamar
 
-// //2° el segundo GET va mostrar los id de los datos de Registros.mjs
-// app.get('/api/v1/registros/:id', obtenerRegistroPorId)
+// El segundo app.get va mostrar las imagenes del dato Registros.mjs
 
-////////////////////////////////////////
-
-// Archivos estáticos de imágenes
-app.use('/imagen', express.static('./imagen'))
+// Archivos estáticos de imágenes para que muestre en el front-admin
+app.use('/imagen', express.static('./imagen'))//--> este es una ruta para llamar las imagenes que mostrar en el front-admin
 
 // Admin
 app.use('/admin', comprobarToken, express.static('./fronts/front-admin'))
